@@ -14,3 +14,6 @@ data/raw/
 
 # Python generated files
 __pycache__/
+
+# Rejected transactions
+data/rejects.csv
