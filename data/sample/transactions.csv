@@ -7,4 +7,6 @@ TXN005,2026-01-06,Example Coffee Shop,-6.50,Dining
 TXN006,2026-01-07,Example Restaurant,invalid,Dining
 TXN007,2026-02-30,Example Grocery Store,-45.00,Groceries
 TXN008,2026-01-09,Example Gas Station,,Transportation
-
+TXN009,2026-01-10,Test NaN,nan,Testing
+TXN010,2026-01-11,Test Infinity,inf,Testing
+TXN011,2026-01-12,Test Negative Infinity,-inf,Testing

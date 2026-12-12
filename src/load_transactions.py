@@ -3,6 +3,7 @@ import csv
 import sqlite3
 from pathlib import Path
 from datetime import datetime 
+import math
 
 # Find the project folder
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -61,6 +62,13 @@ with sqlite3.connect(DB_PATH) as conn:
                 rejected_rows.append({**row, "reason": "Invalid amount"})
                 continue
 
+            # Validate the amount is finite
+            if not math.isfinite(amount):
+                print(f"Skipping row with non-finite amount: {row}")
+                rejected += 1
+                rejected_rows.append({**row, "reason": "Non-finite amount"})
+                continue
+
             # Validate the transaction date
             try:
                 datetime.strptime(row["date"], "%Y-%m-%d")
@@ -93,25 +101,24 @@ with sqlite3.connect(DB_PATH) as conn:
 
 
     # Save rejected transactions to a CSV file
-    if rejected_rows:
-        with open(REJECTS_PATH, "w", newline="", encoding="utf-8") as file:
-            fieldnames = [
-                "transaction_id",
-                "date",
-                "description",
-                "amount",
-                "category",
-                "reason"
-            ]
+    with open(REJECTS_PATH, "w", newline="", encoding="utf-8") as file:
+        fieldnames = [
+            "transaction_id",
+            "date",
+            "description",
+            "amount",
+            "category",
+            "reason"
+        ]
 
-            writer = csv.DictWriter(
-                file,
-                fieldnames=fieldnames,
-                extrasaction="ignore"
-            )
+        writer = csv.DictWriter(
+            file,
+            fieldnames=fieldnames,
+            extrasaction="ignore"
+        )
 
-            writer.writeheader()
-            writer.writerows(rejected_rows)
+        writer.writeheader()
+        writer.writerows(rejected_rows)
 
 
     # Count transactions currently in database
